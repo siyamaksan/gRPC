@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "org.san.proto.balance";
+option java_outer_classname = "BalanceProto";
+
+package balance;
+
+message BalanceRequest {
+  string accountId = 1;
+}
+
+message BalanceResponse {
+  string balance = 1;
+}
+
+enum TransactionType {
+  DEPOSIT = 0;
+  WITHDRAW = 1;
+}
+
+message UpdateBalanceRequest {
+  string transactionId = 1;
+  string accountId = 2;
+  string amount = 3;
+  TransactionType transactionType = 4;
+}
+
+message UpdateBalanceResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message CheckBalanceRequest {
+  string accountId = 1;
+  string amount = 2;
+}
+
+message CheckBalanceResponse {
+  bool sufficient = 1;
+}
+
+message BalanceHistoryRequest {
+  string accountId = 1;
+  int32 limit = 2;
+}
+
+message BalanceHistoryItem {
+  string transactionId = 1;
+  string amount = 2;
+  TransactionType transactionType = 3;
+  string appliedAt = 4;
+}
+
+service BalanceService {
+  rpc GetBalance(BalanceRequest) returns (BalanceResponse);
+  rpc UpdateBalance(UpdateBalanceRequest) returns (UpdateBalanceResponse);
+  rpc CheckSufficientBalance(CheckBalanceRequest) returns (CheckBalanceResponse);
+  rpc GetBalanceHistory(BalanceHistoryRequest) returns (stream BalanceHistoryItem);
+}
+
+
